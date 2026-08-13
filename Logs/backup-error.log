@@ -4074,3 +4074,6 @@ error: RPC failed; curl 56 Recv failure: Operation timed out
 send-pack: unexpected disconnect while reading sideband packet
 fatal: the remote end hung up unexpectedly
 Everything up-to-date
+To https://github.com/lifeosnico-bot/nico-workspace.git
+ ! [remote rejected]   HEAD -> backup (cannot lock ref 'refs/heads/backup': is at e2616abac223269e5e04b011dcb4d75f0c0efe23 but expected 029bfe694f950f17d55913d24ef5f04dc5c2b739)
+error: failed to push some refs to 'https://github.com/lifeosnico-bot/nico-workspace.git'
