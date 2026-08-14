@@ -221441,3 +221441,203 @@ ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not know
 ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
 2026-08-13 09:03:01 tock 1311 ()
 2026-08-13 09:03:01 WARN: poll failed (exit 1)
+2026-08-13 09:21:32 tick 1312
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 09:21:32 tock 1312 ()
+2026-08-13 09:21:32 WARN: poll failed (exit 1)
+2026-08-13 09:38:51 tick 1313
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 09:38:51 tock 1313 ()
+2026-08-13 09:38:51 WARN: poll failed (exit 1)
+2026-08-13 09:39:06 tick 1314
+2026-08-13 09:39:06 tock 1314 (OK)
+2026-08-13 09:56:34 tick 1315
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 09:56:34 tock 1315 ()
+2026-08-13 09:56:34 WARN: poll failed (exit 1)
+2026-08-13 10:04:02 tick 1316
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 10:04:02 tock 1316 ()
+2026-08-13 10:04:02 WARN: poll failed (exit 1)
+2026-08-13 10:21:44 tick 1317
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 10:21:45 tock 1317 ()
+2026-08-13 10:21:45 WARN: poll failed (exit 1)
+2026-08-13 10:39:28 tick 1318
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 10:39:28 tock 1318 ()
+2026-08-13 10:39:28 WARN: poll failed (exit 1)
+2026-08-13 10:40:39 tick 1319
+2026-08-13 10:40:39 tock 1319 (OK)
+2026-08-13 10:59:32 tick 1320
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 10:59:33 tock 1320 ()
+2026-08-13 10:59:33 WARN: poll failed (exit 1)
+2026-08-13 11:05:11 tick 1321
+ERROR:fetch:The read operation timed out
+2026-08-13 11:23:06 tock 1321 ()
+2026-08-13 11:23:06 WARN: poll failed (exit 1)
+2026-08-13 11:40:49 tick 1322
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 11:40:49 tock 1322 ()
+2026-08-13 11:40:49 WARN: poll failed (exit 1)
+2026-08-13 11:57:20 tick 1323
+2026-08-13 11:57:20 tock 1323 (OK)
+2026-08-13 12:06:04 tick 1324
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 12:06:05 tock 1324 ()
+2026-08-13 12:06:05 WARN: poll failed (exit 1)
+2026-08-13 12:22:00 tick 1325
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 12:22:01 tock 1325 ()
+2026-08-13 12:22:01 WARN: poll failed (exit 1)
+2026-08-13 12:38:02 tick 1326
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 12:38:02 tock 1326 ()
+2026-08-13 12:38:02 WARN: poll failed (exit 1)
+2026-08-13 12:56:16 tick 1327
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 12:56:16 tock 1327 ()
+2026-08-13 12:56:16 WARN: poll failed (exit 1)
+2026-08-13 13:07:08 tick 1328
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 13:07:08 tock 1328 ()
+2026-08-13 13:07:08 WARN: poll failed (exit 1)
+2026-08-13 13:26:00 tick 1329
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 13:26:00 tock 1329 ()
+2026-08-13 13:26:00 WARN: poll failed (exit 1)
+2026-08-13 13:43:42 tick 1330
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 13:43:42 tock 1330 ()
+2026-08-13 13:43:42 WARN: poll failed (exit 1)
+2026-08-13 14:01:16 tick 1331
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 14:01:16 tock 1331 ()
+2026-08-13 14:01:16 WARN: poll failed (exit 1)
+2026-08-13 14:08:12 tick 1332
+2026-08-13 14:08:12 tock 1332 (OK)
+2026-08-13 14:08:28 tick 1333
+2026-08-13 14:08:28 tock 1333 (OK)
+2026-08-13 14:25:14 tick 1334
+2026-08-13 14:25:14 tock 1334 (OK)
+2026-08-13 14:43:43 tick 1335
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 14:43:43 tock 1335 ()
+2026-08-13 14:43:43 WARN: poll failed (exit 1)
+2026-08-13 15:01:47 tick 1336
+2026-08-13 15:01:47 tock 1336 (OK)
+2026-08-13 15:11:46 tick 1337
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 15:11:46 tock 1337 ()
+2026-08-13 15:11:46 WARN: poll failed (exit 1)
+2026-08-13 15:28:43 tick 1338
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 15:28:43 tock 1338 ()
+2026-08-13 15:28:43 WARN: poll failed (exit 1)
+2026-08-13 15:45:12 tick 1339
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 15:45:55 tock 1339 ()
+2026-08-13 15:45:55 WARN: poll failed (exit 1)
+2026-08-13 16:02:34 tick 1340
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 16:02:35 tock 1340 ()
+2026-08-13 16:02:35 WARN: poll failed (exit 1)
+2026-08-13 16:10:05 tick 1341
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 16:10:05 tock 1341 ()
+2026-08-13 16:10:05 WARN: poll failed (exit 1)
+2026-08-13 16:26:55 tick 1342
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 16:26:55 tock 1342 ()
+2026-08-13 16:26:55 WARN: poll failed (exit 1)
+2026-08-13 16:43:06 tick 1343
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 16:43:06 tock 1343 ()
+2026-08-13 16:43:06 WARN: poll failed (exit 1)
+2026-08-13 17:00:37 tick 1344
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 17:00:37 tock 1344 ()
+2026-08-13 17:00:37 WARN: poll failed (exit 1)
+2026-08-13 17:00:52 tick 1345
+2026-08-13 17:00:53 tock 1345 (OK)
+2026-08-13 17:11:05 tick 1346
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 17:11:05 tock 1346 ()
+2026-08-13 17:11:05 WARN: poll failed (exit 1)
+2026-08-13 17:27:56 tick 1347
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 17:27:56 tock 1347 ()
+2026-08-13 17:27:56 WARN: poll failed (exit 1)
+2026-08-13 17:46:41 tick 1348
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 17:46:41 tock 1348 ()
+2026-08-13 17:46:41 WARN: poll failed (exit 1)
+2026-08-13 18:03:38 tick 1349
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 18:03:38 tock 1349 ()
+2026-08-13 18:03:38 WARN: poll failed (exit 1)
+2026-08-13 18:12:09 tick 1350
+2026-08-13 18:12:10 tock 1350 (OK)
+2026-08-13 18:28:29 tick 1351
+2026-08-13 18:28:29 tock 1351 (OK)
+2026-08-13 18:44:11 tick 1352
+2026-08-13 18:44:11 tock 1352 (OK)
+2026-08-13 18:44:26 tick 1353
+2026-08-13 18:44:27 tock 1353 (OK)
+2026-08-13 19:02:14 tick 1354
+2026-08-13 19:02:14 tock 1354 (OK)
+2026-08-13 19:29:29 tick 1355
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 19:29:29 tock 1355 ()
+2026-08-13 19:29:29 WARN: poll failed (exit 1)
+2026-08-13 19:47:11 tick 1356
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 19:47:12 tock 1356 ()
+2026-08-13 19:47:12 WARN: poll failed (exit 1)
+2026-08-13 20:06:06 tick 1357
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 20:06:06 tock 1357 ()
+2026-08-13 20:06:06 WARN: poll failed (exit 1)
+2026-08-13 20:14:03 tick 1358
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 20:14:03 tock 1358 ()
+2026-08-13 20:14:03 WARN: poll failed (exit 1)
+2026-08-13 20:31:30 tick 1359
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 20:31:30 tock 1359 ()
+2026-08-13 20:31:30 WARN: poll failed (exit 1)
+2026-08-13 20:47:47 tick 1360
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 20:47:47 tock 1360 ()
+2026-08-13 20:47:47 WARN: poll failed (exit 1)
+2026-08-13 21:04:46 tick 1361
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 21:04:46 tock 1361 ()
+2026-08-13 21:04:46 WARN: poll failed (exit 1)
+2026-08-13 21:15:07 tick 1362
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 21:15:07 tock 1362 ()
+2026-08-13 21:15:07 WARN: poll failed (exit 1)
+2026-08-13 21:31:11 tick 1363
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 21:31:11 tock 1363 ()
+2026-08-13 21:31:11 WARN: poll failed (exit 1)
+2026-08-13 21:47:50 tick 1364
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 21:47:50 tock 1364 ()
+2026-08-13 21:47:50 WARN: poll failed (exit 1)
+2026-08-13 22:05:40 tick 1365
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 22:05:40 tock 1365 ()
+2026-08-13 22:05:40 WARN: poll failed (exit 1)
+2026-08-13 22:16:11 tick 1366
+2026-08-13 22:16:12 tock 1366 (OK)
+2026-08-13 22:32:21 tick 1367
+ERROR:fetch:The read operation timed out
+2026-08-13 22:50:52 tock 1367 ()
+2026-08-13 22:50:52 WARN: poll failed (exit 1)
+2026-08-13 23:08:02 tick 1368
+ERROR:fetch:<urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-08-13 23:08:02 tock 1368 ()
+2026-08-13 23:08:02 WARN: poll failed (exit 1)
