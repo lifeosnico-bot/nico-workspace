@@ -16631,3 +16631,5 @@ Claude Code process exited with code 1
 [WARN]  socket-mode:SlackWebSocket:930 A pong wasn't received from the server before the timeout of 5000ms!
 [WARN]  socket-mode:SlackWebSocket:930 A pong wasn't received from the server before the timeout of 5000ms!
 [WARN]  socket-mode:SlackWebSocket:930 A pong wasn't received from the server before the timeout of 5000ms!
+[WARN]  socket-mode:SlackWebSocket:931 A pong wasn't received from the server before the timeout of 5000ms!
+[WARN]  socket-mode:SlackWebSocket:931 A pong wasn't received from the server before the timeout of 5000ms!
