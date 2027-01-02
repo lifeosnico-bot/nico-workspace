@@ -1,0 +1,316 @@
+**Mac Studio Workspace Architecture**
+
+3 Options for Running Lucavo Like a Software Company
+
+March 16, 2026 — Chief of Staff Project
+
+# **The Problem You’re Solving**
+
+You have 5+ coding agents (Claude Code, Letta Code, Codex, Gemini CLI) and 2 humans all touching the same codebase, knowledge base, and operational documents. On the M1, everything lived in one flat ~/Nico/ directory with a single agent working at a time. That worked. It will not work on the Mac Studio when you’re running parallel sessions.
+
+The bottleneck is coordination. Specifically, three things break when multiple agents work simultaneously:
+
+- **File collisions: **Two agents edit the same file at the same time. One wins, one loses. You don’t find out until something breaks.
+
+- **Context drift: **Agent A makes a change that Agent B doesn’t know about. B keeps working against stale state. Cascading errors.
+
+- **No single source of truth: **When code lives in git, docs live in Obsidian, configs live in dotfiles, and agent memory lives in Letta Cloud, nobody (human or agent) can answer ‘what is the current state of everything?’
+
+Every option below solves these three problems differently. The tradeoffs are real — there is no free lunch.
+
+# **What All Three Options Share**
+
+Regardless of which option you pick, these are non-negotiable foundations for the Mac Studio:
+
+- **Git as the backbone. **Every file that matters is version-controlled. Period.
+
+- **Git worktrees for parallel agents. **Claude Code has native --worktree support since Feb 2026. Each agent session gets its own isolated directory and branch. They cannot collide at the filesystem level. This is the single biggest unlock for multi-agent development.
+
+- **PR-based workflow. **Agents work on nico/{task-name} branches, open PRs, you (or another agent) review and merge. Already decided in decisions.md.
+
+- **CLAUDE.md + AGENTS.md steering files. **Every agent that enters the codebase reads these files to understand conventions, boundaries, and rules. This is the ‘onboarding doc’ for AI teammates.
+
+- **1Password CLI for secrets. **Already decided. No more hardcoded tokens in dotfiles.
+
+- **Tailscale mesh. **Mac Studio gets a new IP, M3 + iPhone stay connected.
+
+**OPTION A**
+
+# **The Lean Monorepo**
+
+*Philosophy: One repo. Git is the coordination layer. Stay lightweight. Add tooling only when pain demands it.*
+
+## **Architecture**
+
+Everything Lucavo owns lives in a single git repository called lucavo. Code, docs, ops configs, templates, the Obsidian vault — all of it. The repo uses pnpm workspaces to organize packages, and Turborepo for task caching. No Nx, no heavy tooling.
+
+**Directory Structure**
+
+lucavo/
+
+  apps/
+
+    portal/              # Next.js + Supabase client portal
+
+    marketing-site/      # Future: landing page
+
+  packages/
+
+    shared-ui/           # Shared React components
+
+    shared-utils/        # Business logic, helpers
+
+    supabase/            # DB schema, migrations, seed data
+
+  ops/
+
+    launchd/             # LaunchAgent plists (tracked as code)
+
+    scripts/             # All shell scripts (backup, alerts, polling)
+
+    workflows/           # n8n workflow exports (JSON)
+
+    docker/              # Compose files for services
+
+  docs/
+
+    vault/               # The Obsidian vault (CabinetAgentVault)
+
+    architecture/        # ADRs, system diagrams
+
+    runbooks/            # Operational playbooks
+
+  agents/
+
+    AGENTS.md            # Root steering file
+
+    nico/                # Nico agent config, skills, memory
+
+    lettabot/            # LettaBot connector + lettabot.yaml
+
+  .claude/               # Claude Code global config
+
+  CLAUDE.md              # Master instruction file
+
+  turbo.json             # Turborepo task config
+
+  pnpm-workspace.yaml
+
+**How Parallel Work Happens**
+
+When you or an agent starts a task, they create a worktree:
+
+claude --worktree nico/build-pdf-upload
+
+# Creates .claude/worktrees/nico/build-pdf-upload/
+
+# Agent works in complete isolation on its own branch
+
+When done, the agent opens a PR. You review on M3 or phone. Merge to main. The worktree gets cleaned up. Five agents can be running five worktrees simultaneously with zero file collisions.
+
+**Where Obsidian Fits**
+
+The vault lives at docs/vault/ inside the monorepo. Obsidian opens that folder directly. Obsidian Sync is NOT used — git is the sync mechanism. You open the same vault on your M3 by checking out the repo. Changes to vault files go through the same PR flow as code changes, or you can commit directly to main for quick notes (with a git hook that auto-commits every 5 minutes for live note-taking).
+
+**Tradeoffs**
+
+| **Advantage** | **Disadvantage** |
+| --- | --- |
+| Single source of truth — everything is in one place | Obsidian Sync doesn’t work (git replaces it) |
+| Simplest mental model: one repo, one clone, one history | Repo gets large over time (mitigate with git-lfs for PDFs) |
+| Turborepo is near-zero config for a Next.js stack | Vault changes clutter git history alongside code |
+| Any agent can see any file — maximum context | No boundary enforcement — agents CAN touch anything |
+| Git worktrees give perfect parallel isolation | iPhone editing requires Obsidian Git plugin (clunkier) |
+
+**Setup Time**
+
+Half a day. pnpm init, turbo init, move files in, write CLAUDE.md + AGENTS.md. No new tools to learn beyond what you already know.
+
+**Best For**
+
+Moving fast right now. You can always migrate to a heavier setup later. The monorepo structure is compatible with Nx adoption later if you need it — Nx can be dropped into an existing pnpm workspace with npx nx init.
+
+**OPTION B**
+
+# **The Federated Workspace**
+
+*Philosophy: Separate repos for separate concerns. A thin coordination layer ties them together. Each system keeps its own best sync mechanism.*
+
+## **Architecture**
+
+Instead of one monorepo, you keep purpose-built repos that each do one thing well. A workspace meta-repo acts as the ‘map’ that tells agents and humans what exists and how to access it. This is similar to the Superblocks approach that just shipped a detailed writeup on this exact pattern.
+
+**Repository Layout**
+
+| **Repository** | **Contents** | **Sync Method** |
+| --- | --- | --- |
+| lucavo-portal | Next.js + Supabase SaaS app code | Git (GitHub) |
+| lucavo-ops | Scripts, launchd plists, Docker, workflows | Git (GitHub) |
+| lucavo-docs | Architecture docs, ADRs, runbooks | Git (GitHub) |
+| nico-vault | Obsidian vault (CabinetAgentVault) | Obsidian Sync + Git backup |
+| nico-agents | Agent configs, CLAUDE.md, lettabot, skills | Git (GitHub) |
+| lucavo-workspace | Meta-repo: repos.yaml, profiles, justfile | Git (GitHub) |
+
+**The Workspace Meta-Repo**
+
+lucavo-workspace is a small repo that contains:
+
+- **repos.yaml: **Lists every repo, its URL, default branch, and which ‘profile’ it belongs to.
+
+- **profiles/: **YAML files defining which repos each agent or human needs for a given workflow. E.g., profile ‘portal-dev’ clones lucavo-portal + lucavo-ops. Profile ‘full-stack’ clones everything.
+
+- **justfile: **A task runner (like Make but cleaner) that provides commands: just setup portal-dev, just worktree create ENG-123, just pr (opens PRs across all active repos).
+
+- **AGENTS.md: **Root steering document that symlinks into each cloned repo so every agent has global context.
+
+**How Parallel Work Happens**
+
+Same git worktree pattern, but applied per-repo. When an agent needs to work on the portal, it creates a worktree inside lucavo-portal. If a task spans multiple repos (rare at your scale), the just cli creates worktrees in each relevant repo under the same branch name, and the just pr command opens linked PRs.
+
+**Where Obsidian Fits**
+
+The vault keeps Obsidian Sync as its primary sync mechanism — this means your iPhone, M3, and Mac Studio all stay in sync without git operations. Git remains as a backup layer (the existing nico-vault repo). This is the cleanest option for mobile Obsidian use.
+
+**Tradeoffs**
+
+| **Advantage** | **Disadvantage** |
+| --- | --- |
+| Obsidian Sync works natively — best mobile experience | More repos to manage (6 vs 1) |
+| Each repo stays focused and small | Cross-repo changes require coordination |
+| Teams can have different access per repo | Agents need to clone multiple repos for full context |
+| Best tool per job (Obsidian Sync for vault, git for code) | The meta-repo is a new concept agents need to understand |
+| Easy to open-source one repo without exposing others | just CLI adds a learning curve (though it’s simple) |
+
+**Setup Time**
+
+One full day. Create the repos, write repos.yaml, build the justfile, set up profiles, and write the steering docs. The just CLI is a single binary (brew install just).
+
+**Best For**
+
+If you plan to bring on a second human soon, or if keeping Obsidian Sync working on your phone is a hard requirement. Also the best option if you might open-source the portal repo separately.
+
+**OPTION C**
+
+# **The Platform Monorepo**
+
+*Philosophy: Invest in structure now. Nx gives your agents a ‘map of the building’ so they don’t wander. Build for N agents, not 2.*
+
+## **Architecture**
+
+This is Option A with Nx bolted on top. Nx adds three things you don’t get with Turborepo alone: a project dependency graph that agents can query programmatically, module boundary enforcement that prevents agents from touching packages they shouldn’t, and AI-native skills that teach new agents your conventions instantly.
+
+**What Nx Adds Over Option A**
+
+- **Project Graph: **Run nx graph and see a visual map of every package, app, and how they depend on each other. Agents can query this: ‘nx show projects --affected’ tells them exactly what their change impacts.
+
+- **Module Boundaries: **You tag packages (e.g., scope:portal, scope:ops, type:util) and define rules: ‘ops packages cannot import portal code.’ An agent that violates this gets an instant lint error.
+
+- **Generators: **Run nx g @nx/react:lib my-feature and get a properly scaffolded package that matches your conventions. Agents use generators instead of writing boilerplate from scratch — consistent output every time.
+
+- **AI Agent Skills: **npx nx init-ai sets up CLAUDE.md, AGENTS.md, and an MCP server that gives AI agents structured access to your workspace. This shipped in early 2026.
+
+- **Affected Commands: **nx affected -t test only runs tests for projects impacted by the current change. Faster feedback loops for agents.
+
+**Directory Structure**
+
+Same as Option A, but with Nx project.json files in each package and nx.json at the root instead of turbo.json. The structure itself doesn’t change.
+
+**Where Obsidian Fits**
+
+Same as Option A — vault lives in the monorepo, git is the sync. You could also carve out the vault as a separate repo with Obsidian Sync and use Nx’s ‘synthetic monorepo’ feature to link it into the graph. This is new (2026 roadmap item) and may not be fully stable yet.
+
+**Tradeoffs**
+
+| **Advantage** | **Disadvantage** |
+| --- | --- |
+| Agents get structured workspace intelligence | Steeper learning curve (Nx concepts, plugins, config) |
+| Module boundaries prevent agent overreach | Over-engineering risk for a 1-person + 5-agent team |
+| Generators enforce consistency at scale | Nx Cloud costs money if you want remote caching ($15/mo+) |
+| AI skills onboard new agents automatically | You’re adopting a framework, not just a tool |
+| Industry-standard for monorepos at scale | Setup takes longer and requires understanding the graph |
+
+**Setup Time**
+
+A full day to two days. npx create-nx-workspace, migrate existing code, configure plugins, write boundary rules, set up generators. The npx nx init-ai command handles CLAUDE.md generation, but you’ll want to customize it heavily.
+
+**Best For**
+
+If you’re genuinely building for 5+ agents running in parallel on the same codebase and you want guardrails that prevent chaos. Also the option if you plan to add more SaaS products beyond the portal (Nx shines with multiple apps sharing packages).
+
+# **Direct Assessment**
+
+Here’s the comparison matrix:
+
+| **Dimension** | **A: Lean Monorepo** | **B: Federated** | **C: Nx Platform** |
+| --- | --- | --- | --- |
+| Setup time | 4 hours | 8 hours | 12-16 hours |
+| Learning curve | Minimal | Moderate (just CLI) | Significant (Nx) |
+| Obsidian Sync | No (git replaces it) | Yes (native) | No (or experimental) |
+| Agent onboarding | CLAUDE.md manual | AGENTS.md + profiles | AI skills (auto) |
+| Boundary enforcement | None (trust-based) | Repo-level isolation | Module-level rules |
+| Cross-project awareness | Full (one repo) | Requires meta-repo | Full (project graph) |
+| Parallel agents | Worktrees | Worktrees per repo | Worktrees + affected |
+| Scale ceiling | ~10 packages | Unlimited repos | ~100+ packages |
+| Over-engineering risk | Low | Medium | High |
+| Future Nx migration | Easy (npx nx init) | Harder (multi-repo) | Already there |
+| Mobile vault editing | Git plugin (clunky) | Obsidian Sync (native) | Git plugin (clunky) |
+
+## **What I’d Actually Do**
+
+Start with Option A. Here’s the reasoning:
+
+- **You’re one person. **The coordination overhead of Option B’s multi-repo setup or Option C’s Nx framework doesn’t pay off until you have a second human or 10+ packages. You have neither.
+
+- **The monorepo-to-Nx upgrade path is clean. **If you structure Option A properly with pnpm workspaces, adding Nx later is literally one command: npx nx init. You’re not painting yourself into a corner.
+
+- **Git worktrees are the actual solution to your stated problem. **The file sync / collision issue you’re feeling? That’s solved identically in all three options. The difference between options is about everything else — boundaries, scaling, tooling. Worktrees are the fix. They work the same everywhere.
+
+- **Obsidian Sync loss is real but manageable. **The Working Copy app on iOS can pull/push to the git repo for mobile vault access. It’s not as seamless as Obsidian Sync, but you’ve never actually set up Obsidian Sync (Phase 2 was never completed). So you’re not losing a feature you’re currently using.
+
+- **Your over-engineering tendency is a documented risk. **Option C is the most intellectually satisfying. It’s also the most likely to burn a week of setup time before you write a single line of SaaS code. You recognize this pattern. Don’t repeat it.
+
+The exception: if Obsidian on iPhone is a hard requirement for you right now, go Option B. The federated approach keeps Obsidian Sync working and gives you repo-level isolation that’s almost as good as module boundaries, with less tooling overhead than Nx.
+
+# **The Clean Start: What to Bring Over**
+
+You said you want to start fresh and only bring a few things. Here’s the keep/drop list based on the migration context doc:
+
+**Bring Forward**
+
+- **lettabot.yaml **(with rotated credentials — token rotation was never done, do it now)
+
+- **CLAUDE.md **(rewrite for the new structure, don’t copy verbatim)
+
+- **Obsidian vault **(clone from nico-vault GitHub repo — it’s the knowledge base)
+
+- **decisions.md **(inside the vault — so you don’t re-litigate settled questions)
+
+- **The 47-item LettaBot diagnostic checklist **(2026-03-09, temp 1.0→0.4, memory tools, etc.)
+
+- **Claude Code skills **(/handoff and /mem — small files, easy to migrate)
+
+**Do NOT Bring Forward**
+
+- **LaunchAgent plists as-is. **Rewrite them for the new directory structure. The logic is simple; the paths will all change.
+
+- **Shell scripts as-is. **Most have hardcoded paths. Audit each one. Keep the logic, rewrite the paths.
+
+- **.zshrc with embedded secrets. **Start fresh. Use 1Password CLI references instead of env vars.
+
+- **The ~/Nico/ flat directory structure. **It served its purpose. The new structure replaces it entirely.
+
+- **SSH keys from M1. **Generate fresh on the Mac Studio. Already in the security steps.
+
+**Do Before Anything Else**
+
+- **Rotate Telegram bot token (BotFather /revoke) — this has been open since March 9**
+
+- **Rotate Letta API key (api.letta.com) — also exposed, also still open**
+
+- **Create 1Password account — has been on the list since day 1, blocks everything else**
+
+- Vault every credential in 1Password before writing a single config on the Mac Studio.
+
+**NEXT STEP**
+
+Pick an option. Tell me which one (or which hybrid). I’ll produce the step-by-step Mac Studio setup guide — copy-paste commands, phase by phase, what you do at the keyboard vs. what runs autonomously — tailored to that specific architecture.

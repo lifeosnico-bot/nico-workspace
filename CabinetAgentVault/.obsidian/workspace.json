@@ -41,16 +41,30 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00-dashboard/daily/2026-03-27.md",
+                "file": "00-dashboard/daily/2027-01-01.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-03-27"
+              "title": "2027-01-01"
+            }
+          },
+          {
+            "id": "5166f7b44246922c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "conflict-files-obsidian-git.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "conflict-files-obsidian-git"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -225,47 +239,47 @@
       "templater-obsidian:Templater": false
     }
   },
-  "active": "d22031f27a1fe6de",
+  "active": "5166f7b44246922c",
   "lastOpenFiles": [
-    "00-dashboard/daily/2026-03-23.md",
-    "00-dashboard/daily/2026-03-27.md",
+    "00-dashboard/daily/2027-01-01.md",
+    "conflict-files-obsidian-git.md",
+    "new-vault-starter/04-setup-reference-docs.md",
+    "new-vault-starter/03-mac-studio-setup-plan.md",
+    "new-vault-starter/02-old-vault-unfinished-tasks.md",
+    "new-vault-starter/01-summary-of-everything-done.md",
+    "new-vault-starter",
+    "Mac studio plan Co Work 3-23-26 files copy/~$-native-company-os-production-plan.docx",
+    "Mac studio plan Co Work 3-23-26 files copy/quantumblack-vs-nico-analysis.md",
+    "Mac studio plan Co Work 3-23-26 files copy/mac-studio-workspace-options.docx",
+    "Mac studio plan Co Work 3-23-26 files copy/mac-studio-migration-context-v1-2026-03-14.md",
+    "Mac studio plan Co Work 3-23-26 files copy/lucavo-operational-stack-addendum.docx",
+    "Mac studio plan Co Work 3-23-26 files copy/lucavo-ai-native-startup-infrastructure-v2.docx",
+    "Mac studio plan Co Work 3-23-26 files copy/ai-native-company-os-production-plan.docx",
+    "Mac studio plan Co Work 3-23-26 files copy/The_Multi-Agent_Operating_System_for_Lucavo.md",
+    "Mac studio plan Co Work 3-23-26 files copy/Letta-Bot-Features-Reference.html",
+    "Mac studio plan Co Work 3-23-26 files copy",
+    "40-archive/ceo-launch-briefing-original.html",
+    "30-resources/research/The Ultimate Guide for Founders How to start a Lean, AI-Native Startup in 2025.md",
+    "30-resources/research/My Account - Henry’s Best Hits.md",
+    "10-projects/Co-Work/ceo-launch-briefing-v1.md",
+    "10-projects/Co-Work/ceo-launch-briefing-v1.html",
+    "01-inbox/Today March 24, 2026.md",
+    "01-inbox/The Ultimate Guide for Founders How to start a Lean AI Native Startup in 2025.md",
+    "01-inbox/Letta Discord.md",
+    "01-inbox/Agents.md",
+    "01-inbox/Agent Plugins v1-financial 3-24-26.md",
+    "01-inbox/Agent Plugins v1 3-24-26.md",
+    "00-dashboard/daily/2026-06-09.md",
+    "00-dashboard/daily/2026-06-02.md",
+    "00-dashboard/daily/2026-05-02.md",
+    "00-dashboard/daily/2026-05-01.md",
+    "00-dashboard/daily/2026-04-29.md",
+    "00-dashboard/daily/2026-04-28.md",
+    "00-dashboard/daily/2026-04-26.md",
+    "00-dashboard/daily/2026-04-23.md",
     "50-clippings/screenshot-2026-03-23-142927.jpg",
-    "50-clippings/_index.md",
-    "50-clippings/linqapp-untriaged.md",
     "30-resources/attachments/Pasted image 20260323125315.png",
-    "00-dashboard/daily/2026-03-22.md",
     "30-resources/attachments/Pasted image 20260322234158.png",
-    "30-resources/attachments/Pasted image 20260322234033.png",
-    "30-resources/attachments",
-    "01-inbox/New Sample 2.md",
-    "01-inbox/Notes 2026-03-22.md",
-    "30-resources/research/letta-hitl-agent-creation-guide.md",
-    "ceo-launch-briefing.html",
-    "00-dashboard/daily/2026-03-21.md",
-    "01-inbox/Untitled.md",
-    "00-dashboard/daily/2026-03-20.md",
-    "00-dashboard/daily/2026-03-19.md",
-    "xozo-multi-agent-workflow-diagram copy 1.html",
-    "01-inbox/lolololol.md",
-    "01-inbox/nononono.md",
-    "01-inbox/YOYOYOYO.md",
-    "yo-multi-agent-workflow-diagram copy.html",
-    "multi-agent-workflow-diagram copy.html",
-    "multi-agent-system-flowchart.html",
-    "multi-agent-workflow-diagram.html",
-    "multi-agent-startup-workflow-plan.md",
-    "00-dashboard/daily/2026-03-18.md",
-    "01-inbox/March 15.md",
-    "30-resources/letta/docs/memory-blocks.md",
-    "30-resources/letta/github/releases.md",
-    "30-resources/letta/docs/multi-agent.md",
-    "30-resources/letta/docs/sleep-time.md",
-    "30-resources/letta/weekly-update.md",
-    "30-resources/letta/docs/overview.md",
-    "30-resources/letta/docs/lettabot.md",
-    "00-dashboard/llm-sessions/Claude Chat/mac-studio-migration-context-v1-2026-03-14.md",
-    "Sample",
-    "00-dashboard/llm-sessions/Claude Chat",
-    "30-resources/letta/transcripts/UabBYexBD4k.en.vtt"
+    "30-resources/attachments/Pasted image 20260322234033.png"
   ]
 }

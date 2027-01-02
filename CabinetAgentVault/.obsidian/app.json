@@ -13,5 +13,8 @@
   "openBehavior": "daily",
   "showUnsupportedFiles": true,
   "deleteUnlinkedAttachments": "always",
-  "uriCallbacks": true
+  "uriCallbacks": true,
+  "promptDelete": false,
+  "tabSize": 4,
+  "showInlineTitle": false
 }

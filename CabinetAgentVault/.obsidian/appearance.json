@@ -1,8 +1,9 @@
 {
-  "baseFontSize": 18,
+  "baseFontSize": 14,
   "accentColor": "",
   "translucency": false,
   "nativeMenus": null,
   "showRibbon": false,
-  "baseFontSizeAction": true
+  "baseFontSizeAction": true,
+  "showViewHeader": false
 }

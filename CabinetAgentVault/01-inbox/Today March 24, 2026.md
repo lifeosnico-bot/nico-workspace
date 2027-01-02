@@ -1,0 +1,7 @@
+- cowork agents 
+	- reserach 
+		- write up for 2026 ai native business 
+- Cowork create agent list
+	- Use the list from skills inside of Cowork  
+- Cowork set up new file system
+- Maybe set up agents based on the software 

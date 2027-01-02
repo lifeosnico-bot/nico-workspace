@@ -1,0 +1,257 @@
+**The Missing Layers**
+
+CRM • Database & RAG • Dashboard • Routing • Invoicing
+
+Addendum to AI-Native Startup Infrastructure v2 — March 16, 2026
+
+# **What the v2 Document Missed**
+
+The v2 document answered ‘how do agents and humans coordinate on code and tasks.’ It didn’t answer ‘how does the business actually operate.’ You’re running two businesses — a cabinet company (Lucavo Design) and a SaaS startup — and neither has a CRM, a data layer for agent retrieval, a routing engine for incoming work, an invoicing system, or a unified dashboard. These are the missing layers.
+
+**LAYER 1**
+
+# **CRM: Client ****&**** Pipeline Management**
+
+*Where do your cabinet clients live? Where do your SaaS prospects live? Where does the sales pipeline live? Right now the answer is ‘nowhere structured.’*
+
+## **Recommended: Attio**
+
+Attio is the CRM being built specifically for the AI era. It raised $52M Series B led by Google Ventures in early 2026. It has MCP server support, AI agents built in, a flexible data model where you define your own objects (not locked into Contacts/Deals/Companies), and it works with Claude, ChatGPT, and any MCP-compatible client. You can assign CRM tasks to AI agents the same way you assign to humans.
+
+Why Attio over HubSpot or Salesforce:
+
+- **MCP-native: **Connect Claude Code or any agent directly to your CRM data. Agents can search contacts, update deals, create records via MCP.
+
+- **Flexible data model: **You define objects. A ‘Cabinet Project’ object, a ‘SaaS Lead’ object, a ‘Contractor’ object. Not forced into generic sales pipelines.
+
+- **Agent collaboration: **Built-in AI agents for lead scoring, research, enrichment. Your Nico agents can read/write CRM data programmatically.
+
+- **Notion-like UI: **Your team (human or agent) will actually use it. Not the Salesforce nightmare.
+
+- **Free tier: **Up to 3 seats, 3 objects, 50k records. Enough to start.
+
+**Alternatives**
+
+| **CRM** | **Strength** | **Weakness** | **Cost** |
+| --- | --- | --- | --- |
+| Attio | AI-native, MCP, flexible data model | Newer, smaller integration library | Free → €29/user/mo |
+| HubSpot | Massive ecosystem, 1500+ integrations | Not AI-native, bloated, expensive at scale | Free → $800+/mo |
+| Twenty CRM | Open source, self-hostable, dev-friendly | Small community, less polished | Free (self-hosted) |
+| Folk CRM | Simple, clean, good for small teams | No MCP, limited automation | $20/user/mo |
+| Build your own (Supabase) | Total control, part of your SaaS stack | Months of work, maintenance burden | Free (your time) |
+
+**How Agents Use It**
+
+Your Comms Agent or Client Success Manager agent connects to Attio via MCP. When a new cabinet inquiry comes in (via email, form, or Slack), the agent creates a record in Attio, enriches it with company data, scores the lead, assigns it to a pipeline stage, and notifies you in Slack. When a deal progresses, the agent updates the CRM. You see the pipeline in Attio’s dashboard or get a daily digest in Slack.
+
+**LAYER 2**
+
+# **Database ****&**** RAG Pipeline**
+
+*Agents need to retrieve information — past project details, client history, PDF drawings, product specs, meeting notes. Without a structured data layer and retrieval pipeline, every agent session starts from zero.*
+
+## **Recommended: Supabase + pgvector**
+
+You’re already on Supabase for the SaaS portal. Supabase has first-class pgvector support for vector embeddings, which means you get a RAG (Retrieval-Augmented Generation) pipeline inside the same database that runs your app. No separate vector DB needed.
+
+**What This Gives You**
+
+- **Semantic search: **Agents search by meaning, not keywords. ‘Find the project where the client changed their cabinet finish mid-build’ actually works.
+
+- **Document embeddings: **PDF drawings, meeting notes, email threads, project specs — all chunked, embedded, and searchable.
+
+- **Row-Level Security: **Different agents get different access. The client-facing agent sees client-safe data. The internal agent sees everything.
+
+- **Real-time sync: **New documents get embedded automatically. The knowledge base is always current.
+
+- **Same stack: **No Pinecone, no Weaviate, no separate vector DB bill. It’s all Postgres.
+
+**The RAG Pipeline**
+
+Here’s how data flows from raw document to agent-retrievable knowledge:
+
+1. INGEST: Document arrives (PDF upload, email, meeting transcript, vault note)
+
+2. CHUNK: Split into semantic chunks (LangChain text splitter, ~500 tokens each)
+
+3. EMBED: Generate vector embedding (OpenAI text-embedding-3-small or similar)
+
+4. STORE: Write chunk + embedding + metadata to Supabase pgvector table
+
+5. RETRIEVE: Agent queries with natural language → cosine similarity search
+
+6. AUGMENT: Top-K results injected into agent’s prompt as context
+
+7. RESPOND: Agent answers with grounded, source-cited information
+
+This pipeline runs on your existing Next.js + Supabase stack. The @supavec/supabase-ai TypeScript SDK handles steps 2-6 with minimal code. An n8n workflow can handle step 1 (auto-ingest new documents from Drive, email, or file uploads).
+
+**What Gets Embedded**
+
+| **Data Source** | **Format** | **Ingestion Method** | **Update Frequency** |
+| --- | --- | --- | --- |
+| Cabinet project docs | PDF drawings, specs | Upload → Supabase Storage → embed | On upload |
+| Client communications | Email threads, Slack messages | n8n webhook → chunk → embed | Real-time |
+| Meeting notes | Google Docs, transcripts | GWS CLI → extract → embed | After each meeting |
+| Internal knowledge | Decision logs, SOPs, runbooks | Git hook on commit → embed | On commit |
+| Product specs | SaaS feature docs, API docs | CI pipeline → embed on deploy | On deploy |
+| CRM records | Attio data export | Attio webhook → embed | On CRM update |
+
+**LAYER 3**
+
+# **Routing ****&**** Orchestration**
+
+*When a client emails, a bug gets reported, a feature gets requested, or a cabinet order comes in — where does it go? Who (or what) picks it up? The routing layer answers: ‘this input goes to this agent/human, via this channel, with this priority.’*
+
+## **Recommended: n8n (Self-Hosted)**
+
+n8n is the automation engine that connects everything. It’s open source, self-hostable (Docker on your Mac Studio), has 500+ integrations, and as of March 2026 it supports MCP on both sides: it can consume MCP servers as tools, AND expose your n8n workflows as MCP servers that AI agents can call.
+
+This is the nervous system of the business. Every event-driven workflow runs through n8n:
+
+**Core Routing Workflows**
+
+| **Trigger** | **Route To** | **Action** |
+| --- | --- | --- |
+| New email to lifeos.nico@gmail.com | Triage Agent (Claude Code) | Classify: client inquiry vs spam vs internal. Route accordingly. |
+| New Slack message in #client-inbox | Comms Agent | Look up client in Attio, draft response, queue for approval |
+| GitHub PR opened | Dev Agent (Claude Code) | Run code review, check for conflicts, post summary to Slack #dev |
+| Linear issue assigned to agent | Nico (orchestrator) | Decompose task, create worktree, begin work, update Linear |
+| Client form submission on portal | n8n → Attio + Slack | Create CRM record, notify #client-inbox, send confirmation email |
+| Daily cron (8am) | Nico | Generate morning briefing: open tasks, pipeline status, overnight results |
+| Overnight agent completes work | n8n → Slack + Linear | Post results to #status, update Linear issue, notify Vincent |
+| Payment received (Stripe webhook) | n8n → Attio + invoicing | Update CRM record, mark invoice paid, send receipt |
+
+**Why n8n Over Zapier/Make**
+
+- **Self-hosted: **Runs on your Mac Studio in Docker. Your data never leaves your machine.
+
+- **MCP bidirectional: **n8n is both an MCP client (calls your agents’ tools) and an MCP server (agents can trigger your workflows). This closes the loop between agent reasoning and business automation.
+
+- **Free: **Self-hosted n8n is free. Cloud is $20/mo if you want managed hosting.
+
+- **Code when needed: **Write JavaScript or Python inside any workflow step. Not locked into no-code limitations.
+
+- **AI agent nodes: **Built-in support for multi-agent setups, vector stores, memory, and LLM chains.
+
+**LAYER 4**
+
+# **Dashboard ****&**** Command Center**
+
+*You need a single screen that shows: what are agents working on, what’s the client pipeline, what’s the revenue status, what’s broken. Right now this is scattered across Slack channels and status.md.*
+
+## **Three Options**
+
+**Option 1: Build Custom (Next.js + Supabase)**
+
+You’re building a SaaS portal on Next.js + Supabase. The dashboard is another page in that app. It reads from the same database, the same CRM API, the same GitHub API. You own every pixel. Total control.
+
+- **Advantage: **Exactly what you need. Dogfoods your own stack. No extra tool cost.
+
+- **Disadvantage: **You have to build it. Time away from the product.
+
+Verdict: The right long-term answer, but not the day-one answer.
+
+**Option 2: Retool or Superblocks**
+
+Low-code internal tool builders. Connect to Supabase, Attio, GitHub, Slack APIs. Drag and drop charts, tables, buttons. Deploy an internal dashboard in hours, not weeks.
+
+- **Advantage: **Fast to build. Real data, real charts, real buttons that trigger n8n workflows.
+
+- **Disadvantage: **Another SaaS tool. Retool is $10/user/mo. Superblocks has a free tier.
+
+Verdict: Best day-one option. Build the quick dashboard now, replace it with custom later.
+
+**Option 3: Use Your PM Tool as the Dashboard**
+
+Linear, Notion, or GitHub Projects can show task status, pipeline, and agent activity through views, filters, and dashboards. No additional tool required.
+
+- **Advantage: **Zero additional cost or setup.
+
+- **Disadvantage: **Can’t show revenue, agent health, or cross-system data in one view.
+
+Verdict: Works for task visibility but not a real command center.
+
+## **Recommendation**
+
+Start with Superblocks (free tier) or Retool for a quick dashboard on day one. It connects directly to Supabase and your APIs. As the SaaS portal matures, build the dashboard as a page inside your own product — you’ll want it for customers eventually anyway, so you’re building a feature, not a tool.
+
+**LAYER 5**
+
+# **Invoicing ****&**** Billing**
+
+*The cabinet business needs invoicing today. The SaaS will need billing when you launch.*
+
+## **Cabinet Business (Now)**
+
+| **Tool** | **What It Does** | **Agent-Accessible?** | **Cost** |
+| --- | --- | --- | --- |
+| Stripe Invoicing | Create/send invoices, track payments, auto-reminders | Yes — Stripe MCP server exists | $0 + 0.4% per paid invoice |
+| Wave | Free invoicing + accounting for small businesses | API exists, no MCP yet | Free |
+| Bonsai (benchmark) | Invoicing + proposals + contracts + time tracking | No MCP, limited API | $21/mo |
+| QuickBooks Online | Full accounting + invoicing | MCP server exists | $30/mo |
+
+Recommendation: Stripe Invoicing. It has an official MCP server, so your Ops Agent can create invoices, check payment status, and send reminders programmatically. When the SaaS launches, you’re already on Stripe for subscription billing. One payment infrastructure from day one.
+
+## **SaaS Business (Future)**
+
+When the Lucavo portal launches as a SaaS product, billing moves to Stripe Billing (subscriptions). This is already your stack — Next.js + Supabase + Stripe is the standard indie SaaS trifecta. The infrastructure you set up now for cabinet invoicing carries forward.
+
+# **The Complete Stack**
+
+Here’s every layer of the business, from code to cash:
+
+| **Layer** | **Tool** | **Agent Access Method** |
+| --- | --- | --- |
+| Identity & Productivity | Google Workspace + CLI | GWS CLI + MCP server |
+| Communication | Slack | Slack MCP server (GA) |
+| Code & Version Control | GitHub + git worktrees | Claude Code, Codex, Gemini CLI |
+| Project Management | Linear (or GitHub Projects) | Linear MCP server |
+| CRM | Attio | Attio MCP server |
+| Database | Supabase (Postgres) | Supabase client + MCP |
+| Vector Search / RAG | Supabase pgvector | SQL function + embeddings API |
+| Routing & Automation | n8n (self-hosted Docker) | MCP bidirectional |
+| Dashboard | Superblocks → custom Next.js | Direct DB + API access |
+| Invoicing | Stripe | Stripe MCP server |
+| Secrets | 1Password CLI | op CLI |
+| Agent Memory | Letta Cloud | Letta API |
+| Agent Messaging | LettaBot (Telegram/Slack) | LettaBot connector |
+| Coding Agents | Claude Code + Letta Code + Codex + Gemini CLI | Worktrees + Agent Teams |
+| CI/CD & Agent Workflows | GitHub Actions + Agentic Workflows | Markdown-defined automation |
+
+## **Monthly Cost Estimate (Day One)**
+
+| **Item** | **Cost** |
+| --- | --- |
+| Google Workspace (2 users) | $14/mo |
+| Slack (free tier) | $0 |
+| Linear (free tier or $8/seat) | $0–$24/mo |
+| Attio CRM (free tier, 3 seats) | $0 |
+| Supabase (free tier) | $0 |
+| n8n (self-hosted) | $0 |
+| Stripe Invoicing | $0 + 0.4% per invoice |
+| Superblocks (free tier) | $0 |
+| 1Password | $3/mo |
+| Claude API / Max plan | $100–200/mo |
+| Letta Cloud (free tier) | $0 |
+| TOTAL | $117–$241/mo |
+
+Fits within your $200–330/mo budget. The expensive items are Claude API usage and Google Workspace. Everything else starts free.
+
+# **What’s Still Not Covered**
+
+This addendum + v2 together cover the full operational stack. But there are adjacent decisions still open:
+
+- **Domain ****&**** branding: **Are agents on @lucavo.com email? Or lifeos.nico@gmail.com stays? This affects Google Workspace setup.
+
+- **Obsidian disposition: **You dropped it from ‘committed.’ Does the vault content migrate to Google Docs, Notion, or the monorepo? Decision needed.
+
+- **Slack disposition: **You dropped it from ‘committed’ too. But it’s in every option as the communication layer. Is there an alternative you’re considering, or was that just ‘not locked in yet’?
+
+- **Multi-agent LLM routing: **The 47-item LettaBot diagnostic checklist (March 9) includes model optimization — which LLM for which agent role. Still open.
+
+- **The SaaS product itself: **The Bonsai feature map markup is still pending. The infrastructure stack doesn’t matter if the product isn’t being built.
+
+**NEXT STEP**
+
+These two documents together — v2 (coordination layer) + this addendum (operational layer) — are the complete picture. Pick your options from v2, confirm the tools from this addendum, and I’ll merge everything into a single setup guide with exact install commands for the Mac Studio.

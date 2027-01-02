@@ -1,8 +1,12 @@
 [
   "calendar-beta",
   "dataview",
-  "obsidian-git",
   "obsidian-tasks-plugin",
   "templater-obsidian",
-  "peekaboo"
+  "settings-search",
+  "obsidian-zoom",
+  "obsidian-outliner",
+  "obsidian-omnivore",
+  "advanced-canvas",
+  "obsidian-git"
 ]

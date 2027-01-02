@@ -1,0 +1,266 @@
+**AI-Native Startup Infrastructure**
+
+Mac Studio Setup — Agents Are Employees
+
+v2 — March 16, 2026 — Chief of Staff Project
+
+# **The Principle: Agents Are Employees**
+
+The infrastructure test: if you can’t tell whether the person pushing code, sending a Slack message, or updating a project board is a human or an AI agent, you’ve built it correctly.
+
+This is not a metaphor. It means:
+
+- **Separate identities. **Each agent gets its own email (Google Workspace), GitHub account, Slack member, and Linear/project management seat. Same as any junior engineer on day one.
+
+- **Same tools. **An agent uses the same CLI, the same git workflow, the same PR process, the same Slack channels as a human. No special agent-only infrastructure.
+
+- **Same permissions model. **Agents get scoped access to repos, channels, and tools based on their role — exactly like role-based access control for human employees.
+
+- **Same communication norms. **Agents post updates in Slack, get @mentioned on issues, submit PRs for review. The coordination protocol is identical for carbon and silicon.
+
+- **The only actual difference: **agents work overnight and don’t need health insurance.
+
+The tooling world has caught up to this reality. In the last 30 days alone: Google shipped a Workspace CLI with 100+ agent skills and a built-in MCP server. Linear rebuilt its product around ‘workflows shared by humans and agents.’ Cursor launched always-on Automations triggered by code changes or Slack messages. GitHub shipped Agentic Workflows that run coding agents as GitHub Actions. Slack’s MCP server went GA with a 25x increase in agent activity. Claude Code shipped Agent Teams for parallel multi-agent coordination.
+
+The question is no longer ‘how do I set up infrastructure for agents.’ It’s ‘how do I set up a startup where some employees happen to be AI.’
+
+# **Foundation: What All Three Options Share**
+
+Regardless of which coordination layer you choose, these are the non-negotiable building blocks.
+
+**Google Workspace (Backbone)**
+
+Every employee — human and agent — gets a Google Workspace identity. The new Google Workspace CLI (open source, March 6, 2026) ships with a built-in MCP server and 100+ agent skills. Agents can read Gmail, manage Calendar, create Docs, and access Drive through the same CLI interface a human would use in the terminal. One CLI for all of Google Workspace — built for humans and AI agents.
+
+- **Vincent: **vincent@lucavo.com (or personal Google account)
+
+- **Nico (CoS): **lifeos.nico@gmail.com — already exists, GWS CLI installed
+
+- **Future agents: **dev@lucavo.com, research@lucavo.com, ops@lucavo.com — each gets their own Google identity
+
+**Claude Code (Primary Coding Agent)**
+
+Claude Code in YOLO mode remains the primary execution engine. Key new capabilities since the M1 setup:
+
+- **Agent Teams (Feb 5, 2026): **Orchestrate multiple Claude instances that coordinate autonomously. Shared task lists, direct inter-agent communication. 3-5x parallelism on complex tasks.
+
+- **Native git worktrees (Feb 20, 2026): **claude --worktree feature-auth gives each session complete filesystem isolation. Subagents can also use worktree isolation. This is how incident.io runs 4-7 parallel agents daily.
+
+- **GitHub Agentic Workflows (Feb 13, 2026): **Define automation in Markdown, compile to GitHub Actions. Continuous triage, documentation upkeep, code quality scans — all running as agents in CI.
+
+**Letta / LettaBot (Stateful Memory)**
+
+Letta is the persistent memory layer. Agent memory blocks live on api.letta.com (cloud-side), LettaBot routes messages from Telegram/Slack/etc. The 47-item diagnostic checklist from March 9 still applies: lower temp to 0.4, attach memory/archival tools, consider model optimization. On the Mac Studio, a clean Docker-based install replaces the pip setup.
+
+**GitHub (Code + Coordination)**
+
+GitHub is where code lives. The git workflow is settled: nico/{task-name} branches, PRs, never push main. Git worktrees give each parallel agent its own isolated working directory. CLAUDE.md and AGENTS.md steer every agent entering the codebase. The monorepo vs multi-repo question is answered below — it depends on your coordination layer choice.
+
+**Mac Studio (Always-On Server)**
+
+Replaces the M1 MacBook Air. Same hardening: FileVault, Firewall, passwordless sudo, caffeinate, Tailscale mesh. Fresh SSH keys, fresh credentials in 1Password. New Tailscale IP (update Termius, scripts, docs).
+
+**Before Anything Else**
+
+- **Rotate Telegram bot token (BotFather /revoke) — exposed since March 9, still open**
+
+- **Rotate Letta API key (api.letta.com) — also exposed, also still open**
+
+- **Create 1Password account — blocks secrets management, on the list since Feb 14**
+
+- Vault ALL credentials in 1Password before writing a single config on Mac Studio
+
+**OPTION A**
+
+# **Slack + Linear**
+
+*The standard funded-startup stack. Slack is the communication hub. Linear is the project management system. Both are deeply agent-native as of March 2026. This is what OpenAI, Vercel, and most YC companies run.*
+
+## **Why This Combination**
+
+Slack and Linear have both rebuilt their platforms around agent collaboration in the last 90 days.
+
+**Slack: **MCP server now GA. @mention agents in channels, DMs, threads like any teammate. Claude Code, ChatGPT, Perplexity, and Manus all live natively inside Slack. The Real-Time Search API lets agents search your entire conversation history for context. Your existing Slack setup (#ceo-desk, #status, #tasks, #dev, etc.) carries forward.
+
+**Linear: **Redesigned around ‘workflows shared by humans and agents.’ Official MCP server with support for initiatives, milestones, and updates. You assign an issue to an agent the same way you assign it to a human — the agent picks it up, works it, opens a PR. Deep links to Claude Code, Cursor, and Codex from any issue. Agents in Linear get guidance documents (like CLAUDE.md) at workspace and team level.
+
+## **How Work Flows**
+
+Vincent creates a Linear issue: ‘Build PDF upload component for portal.’ He assigns it to Nico. Linear notifies Slack (#dev). Nico picks up the issue, creates a worktree (claude --worktree nico/pdf-upload), writes the code, opens a PR, and updates the Linear issue with a link to the PR. Vincent reviews on his phone via GitHub mobile or Slack notification. Merges. Done.
+
+A human engineer joining tomorrow would follow the exact same flow. Linear issue → branch → code → PR → review → merge. The infrastructure doesn’t care who’s doing the work.
+
+## **Tech Stack**
+
+| **Layer** | **Tool** | **Why** |
+| --- | --- | --- |
+| Communication | Slack (existing workspace) | MCP-native, agents as members, your channels already exist |
+| Project Management | Linear ($8/seat/mo) | Agent-native, MCP server, deep links to coding tools |
+| Code | GitHub monorepo + worktrees | PR-based workflow, Agentic Workflows for CI automation |
+| Productivity | Google Workspace + CLI | Email, calendar, docs, drive for humans and agents |
+| Knowledge Base | Google Docs/Drive (replaces Obsidian) | Native to GWS CLI, agents read/write without special tooling |
+| Coding | Claude Code + Letta Code + Codex + Gemini CLI | Worktree isolation, Agent Teams for parallelism |
+| Memory | Letta Cloud + CLAUDE.md | Persistent memory for long-running agent roles |
+| Automation | GitHub Agentic Workflows + Cursor Automations | Event-driven agents triggered by code changes or Slack |
+| Secrets | 1Password CLI | Decided. No more hardcoded tokens. |
+
+## **What Happens to Obsidian**
+
+In this option, Obsidian is replaced by Google Docs + Drive for knowledge management. The reasoning: Google Workspace CLI gives agents native access to create, read, search, and edit Docs and Sheets. No special plugins, no CLI gotchas, no sync issues. Your vault content migrates into a structured Google Drive folder. The PARA structure becomes Drive folders. Daily notes become a Google Doc or Sheet that agents append to. The Obsidian CLI was a workaround for giving agents access to your knowledge base — the GWS CLI solves it natively.
+
+The exception: if you genuinely prefer writing in Obsidian as a human, keep it as your personal capture tool and let agents operate in Google Docs. But running two knowledge bases creates the sync problem you’re trying to solve.
+
+## **Tradeoffs**
+
+| **Advantage** | **Disadvantage** |
+| --- | --- |
+| Industry-standard startup stack — any human hire knows it | Linear costs $8/seat/mo per agent (adds up with 5+ agents) |
+| Slack + Linear are both deeply agent-native right now | Two paid tools vs. free alternatives |
+| Identical workflow for humans and agents | Obsidian vault migration required (move to Google Docs) |
+| Slack MCP lets agents search all company conversation history | Google Docs is less pleasant for personal writing than Obsidian |
+| Linear’s MCP server connects to Claude Code, Cursor, Codex | Linear is opinionated — may not fit every workflow style |
+| Existing Slack channels carry forward directly | Third system to learn (if unfamiliar with Linear) |
+
+**Monthly Cost Estimate**
+
+Slack free tier: $0 (90-day history limit) or Slack Pro: $7.25/mo. Linear: $8/seat × ~3 seats (Vincent + Nico + 1 agent) = $24/mo. Google Workspace: $7/user/mo × 2 = $14/mo. 1Password: $3/mo. Total: ~$48–55/mo to start. Scales linearly with agents.
+
+**OPTION B**
+
+# **GitHub-Native**
+
+*GitHub is the hub for everything. GitHub Projects for task tracking, GitHub Issues as tickets, GitHub Agentic Workflows for automation, GitHub Actions for CI. Fewer tools, lower cost, git is the single coordination layer.*
+
+## **Why This Approach**
+
+GitHub has been aggressively building agent infrastructure. Agentic Workflows (Feb 2026) let you define automation in Markdown that runs as GitHub Actions. Copilot’s cross-agent memory system lets agents learn across your development workflow. GitHub Projects v2 is a surprisingly capable project management tool that’s free and fully API-accessible.
+
+The philosophy: your company already lives in git. Code, docs, configs, agent steering files — all version-controlled. Why add Linear and pay per-seat when GitHub Projects gives you kanban boards, custom fields, and automation for free? Why use Google Docs when markdown files in your repo are searchable, version-controlled, and available to every agent?
+
+## **How Work Flows**
+
+Vincent creates a GitHub Issue: ‘Build PDF upload component.’ A GitHub Agentic Workflow auto-triages it (adds labels, estimates complexity, assigns to Nico based on agent routing rules defined in Markdown). Nico picks it up via Slack notification (Slack stays as the communication layer here too), creates a worktree, works it, pushes the branch. GitHub Actions run tests. Nico opens a PR that auto-links to the issue. Vincent reviews, merges, the issue auto-closes.
+
+## **Tech Stack**
+
+| **Layer** | **Tool** | **Why** |
+| --- | --- | --- |
+| Communication | Slack (existing workspace) | Still the communication hub — GitHub doesn’t replace chat |
+| Project Management | GitHub Projects (free) | Kanban boards, custom fields, automation — zero cost |
+| Code | GitHub monorepo + worktrees | Same as Option A |
+| Productivity | Google Workspace + CLI | Same as Option A |
+| Knowledge Base | Markdown in the monorepo + Google Drive | Docs are code. Version-controlled. Agents read via filesystem. |
+| Coding | Claude Code + Letta Code + Codex + Gemini CLI | Same as Option A |
+| Memory | Letta Cloud + CLAUDE.md | Same as Option A |
+| Automation | GitHub Agentic Workflows (primary) | Markdown-defined automations compiled to GitHub Actions |
+| Secrets | 1Password CLI + GitHub Secrets | GitHub Actions uses repository secrets natively |
+
+## **What Happens to Obsidian**
+
+The vault migrates into the monorepo as a /docs directory. Markdown files, PARA folder structure, all the content — it all lives in git. Agents access knowledge by reading files. Humans can still open the /docs folder in Obsidian as a local vault if they want the Obsidian writing experience. But git is the sync mechanism, not Obsidian Sync. This is Option A’s approach from the first document, and it’s the cleanest for agent access.
+
+## **Tradeoffs**
+
+| **Advantage** | **Disadvantage** |
+| --- | --- |
+| Lowest cost — GitHub Projects is free | GitHub Projects is less polished than Linear for PM |
+| Fewest tools — everything lives in GitHub | Agentic Workflows are in technical preview (may have rough edges) |
+| Docs are version-controlled markdown | GitHub Issues/Projects lack Linear’s agent delegation UI |
+| GitHub Agentic Workflows are cutting-edge | Markdown docs are less rich than Google Docs for non-code content |
+| Agents already know how to use git and GitHub | PM tool feels more ‘developer’ than ‘business’ |
+| Everything is auditable in git history | No native audio digests or AI summaries (Linear has these) |
+
+**Monthly Cost Estimate**
+
+Slack free tier or Pro: $0–$7.25/mo. GitHub: free (public) or $4/user/mo (Teams). Google Workspace: $14/mo. 1Password: $3/mo. Total: ~$17–28/mo. Significantly cheaper than Option A.
+
+**OPTION C**
+
+# **Notion as Company OS**
+
+*Notion replaces both Obsidian AND a separate PM tool. It’s your knowledge base, project tracker, wiki, and document system in one. Notion just shipped custom AI agents and an MCP server. The ‘all-in-one company brain’ approach.*
+
+## **Why This Approach**
+
+Notion has been moving aggressively into agent territory. They ship MCP server support, custom AI agents that can be built and deployed inside Notion, and deep integrations with Slack, Linear, GitHub, and Google Workspace. For a small team where you want one place to hold everything — docs, tasks, meeting notes, project specs, client records, agent instructions — Notion is the closest thing to a ‘company operating system.’
+
+The pitch: instead of docs in Google Drive, tasks in Linear, knowledge in Obsidian, and status updates in Slack — put all of it in Notion. Agents interact via the Notion MCP server and API. Humans interact via the Notion app. One source of truth, one tool to learn.
+
+## **How Work Flows**
+
+Vincent opens Notion, creates a task in the Engineering database: ‘Build PDF upload component.’ A Notion automation (or agent) notifies Slack. Nico reads the task via Notion MCP, picks it up, creates a worktree, codes, opens a PR. Nico updates the Notion task with the PR link and status. Vincent sees the update in Notion and Slack simultaneously.
+
+## **Tech Stack**
+
+| **Layer** | **Tool** | **Why** |
+| --- | --- | --- |
+| Communication | Slack | Still the real-time chat layer |
+| Project Management | Notion databases | Tasks, sprints, backlogs in structured databases |
+| Code | GitHub monorepo + worktrees | Same as A and B |
+| Productivity | Google Workspace + CLI | Email, calendar — but docs move to Notion |
+| Knowledge Base | Notion (replaces Obsidian) | Wiki, docs, specs, client records, runbooks — all in one |
+| Coding | Claude Code + Letta Code + Codex + Gemini CLI | Same as A and B |
+| Memory | Letta Cloud + CLAUDE.md | Same as A and B |
+| Automation | Notion automations + GitHub Actions | Database triggers and CI/CD |
+| Secrets | 1Password CLI | Same |
+
+## **What Happens to Obsidian**
+
+Obsidian is fully replaced by Notion. The vault content migrates into Notion pages and databases. The PARA structure becomes Notion databases. Daily notes become a daily journal database. Status.md becomes a Notion dashboard. The advantage: Notion works on iPhone natively without any sync hacks. The disadvantage: you lose local-first markdown files, offline access is limited, and Notion’s agent tooling is newer and less battle-tested than Linear’s or GitHub’s.
+
+## **Tradeoffs**
+
+| **Advantage** | **Disadvantage** |
+| --- | --- |
+| One tool for docs + tasks + wiki + knowledge | Notion MCP is newer and less proven than Linear or GitHub |
+| Best mobile experience (Notion app is excellent) | Not local-first — you depend on Notion’s servers |
+| Humans and agents share the same workspace | Agent access to Notion is API-heavy vs. Linear’s native support |
+| Notion AI features are built in | Notion can feel slow on large databases |
+| Replaces 2-3 tools with one | Vendor lock-in — migrating out of Notion is painful |
+| Great for non-technical teammates (clients, partners) | Less git-native than Options A or B |
+
+**Monthly Cost Estimate**
+
+Slack: $0–$7.25/mo. Notion Plus: $10/user/mo × 2 = $20/mo. Google Workspace: $14/mo (email/calendar only). 1Password: $3/mo. Total: ~$37–44/mo. Mid-range cost.
+
+# **Side-by-Side Comparison**
+
+| **Dimension** | **A: Slack + Linear** | **B: GitHub-Native** | **C: Notion OS** |
+| --- | --- | --- | --- |
+| Monthly cost (start) | ~$50/mo | ~$20/mo | ~$40/mo |
+| Setup time | 1 day | Half day | 1–2 days (migration) |
+| Agent-native maturity | Highest (both tools rebuilt for agents) | High (Agentic Workflows in preview) | Medium (MCP newer) |
+| Human hire onboarding | Instant — standard startup tools | Easy if they know GitHub | Easy — Notion is intuitive |
+| Mobile experience | Slack + Linear apps (both solid) | Slack + GitHub app (decent) | Slack + Notion app (excellent) |
+| Knowledge base | Google Docs/Drive | Markdown in repo | Notion pages |
+| PM sophistication | High (Linear is purpose-built) | Medium (GitHub Projects is basic) | Medium-High (Notion databases) |
+| Obsidian | Replaced by Google Docs | Lives as /docs in monorepo | Replaced by Notion |
+| Vendor lock-in risk | Low (data exports easy) | Lowest (everything is git) | Highest (Notion migration is painful) |
+| Agent delegation | Assign issue to agent in Linear | Assign via GitHub Issue + workflow | Assign via Notion database + API |
+| Git integration depth | Linear auto-links PRs and branches | Native — it IS GitHub | Notion + GitHub integration exists |
+| Overnight automation | Cursor Automations + GH Actions | GH Agentic Workflows (primary) | Notion automations + GH Actions |
+| Scales to 10+ agents | Linear seats get expensive | Free — GitHub Projects has no seat cost | Notion seats get expensive |
+
+# **Direct Assessment**
+
+## **If you want the fastest path to ‘running like a real startup’**
+
+Option A (Slack + Linear). It’s the stack that funded startups use because it works. Linear’s agent-native features are the most mature. An engineer you hire tomorrow would recognize every tool instantly. The cost is real ($50/mo+) but within your $200–330/mo budget with room to spare.
+
+## **If you want to minimize cost and keep everything in git**
+
+Option B (GitHub-Native). The cheapest option by far. Everything version-controlled, everything auditable. GitHub Agentic Workflows are cutting-edge but in preview — you’d be an early adopter. The PM experience with GitHub Projects is weaker than Linear, but functional. This is the ‘engineer’s choice.’
+
+## **If you want one tool to rule them all**
+
+Option C (Notion). The most elegant consolidation play. But Notion’s agent tooling is the least mature of the three, and vendor lock-in is the highest. Best option if you plan to bring on non-technical people (clients, contractors, partners) who need to collaborate in the same workspace.
+
+## **What I’d push for**
+
+Option A, with a modification: start on GitHub Projects (free) and upgrade to Linear only if GitHub Projects feels insufficient after 2–4 weeks. This gives you the Slack + structured PM pattern without committing $8/seat/month on day one. If GitHub Projects holds up, you’re on Option B with Slack as the communication layer. If it doesn’t, you upgrade to Linear with full data from the trial period to prove the spend. Either way, Google Workspace is the backbone, Claude Code + Letta are the agent engines, and git worktrees are the parallel isolation mechanism.
+
+The one thing that’s consistent across all three: the infrastructure treats agents as employees. Same email domain, same git access, same Slack membership, same project management workflow. The tooling is finally there to do this properly. The question is just which coordination layer sits on top.
+
+**NEXT STEP**
+
+Pick an option (or confirm the hybrid I suggested). I’ll produce the step-by-step Mac Studio setup guide — copy-paste commands, phase by phase, security hardening first, every tool installed and configured. Clean start, nothing carried over except what’s on the keep list.
