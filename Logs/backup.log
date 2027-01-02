@@ -5126,3 +5126,74 @@
  5 files changed, 124 insertions(+), 1 deletion(-)
 [nico/ssot-session-data 18faedca] auto-backup: 2027-01-01_22:56
  5 files changed, 122 insertions(+), 1 deletion(-)
+[nico/ssot-session-data f32310ef] auto-backup: 2027-01-01_23:11
+ 82 files changed, 39088 insertions(+), 819 deletions(-)
+ create mode 100644 CabinetAgentVault/.obsidian/page-preview.json
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/advanced-canvas/main.js
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/advanced-canvas/manifest.json
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/advanced-canvas/styles.css
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/obsidian-omnivore/data.json
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/obsidian-omnivore/main.js
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/obsidian-omnivore/manifest.json
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/obsidian-omnivore/styles.css
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/obsidian-outliner/data.json
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/obsidian-outliner/main.js
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/obsidian-outliner/manifest.json
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/obsidian-outliner/styles.css
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/obsidian-zoom/main.js
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/obsidian-zoom/manifest.json
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/obsidian-zoom/styles.css
+ delete mode 100644 CabinetAgentVault/.obsidian/plugins/peekaboo/main.js
+ delete mode 100644 CabinetAgentVault/.obsidian/plugins/peekaboo/manifest.json
+ delete mode 100644 CabinetAgentVault/.obsidian/plugins/peekaboo/styles.css
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/settings-search/main.js
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/settings-search/manifest.json
+ create mode 100644 CabinetAgentVault/.obsidian/plugins/settings-search/styles.css
+ create mode 100644 CabinetAgentVault/.obsidian/workspace-mobile.json
+ create mode 100644 CabinetAgentVault/.specstory/.gitignore
+ create mode 100644 CabinetAgentVault/.specstory/.project.json
+ rename CabinetAgentVault/00-dashboard/{memory-layers-explainer.md => Letta-memory-layers-explainer.md} (100%)
+ create mode 100644 CabinetAgentVault/00-dashboard/daily/2026-03-25.md
+ create mode 100644 CabinetAgentVault/00-dashboard/daily/2026-03-28.md
+ create mode 100644 CabinetAgentVault/00-dashboard/daily/2026-04-08.md
+ create mode 100644 CabinetAgentVault/00-dashboard/daily/2026-04-23.md
+ create mode 100644 CabinetAgentVault/00-dashboard/daily/2026-04-26.md
+ create mode 100644 CabinetAgentVault/00-dashboard/daily/2026-04-28.md
+ create mode 100644 CabinetAgentVault/00-dashboard/daily/2026-04-29.md
+ create mode 100644 CabinetAgentVault/00-dashboard/daily/2026-05-01.md
+ create mode 100644 CabinetAgentVault/00-dashboard/daily/2026-05-02.md
+ create mode 100644 CabinetAgentVault/00-dashboard/daily/2026-06-02.md
+ create mode 100644 CabinetAgentVault/00-dashboard/daily/2026-06-09.md
+ create mode 100644 CabinetAgentVault/00-dashboard/daily/2027-01-01.md
+ create mode 100644 CabinetAgentVault/01-inbox/Agent Plugins v1 3-24-26.md
+ create mode 100644 CabinetAgentVault/01-inbox/Agent Plugins v1-financial 3-24-26.md
+ create mode 100644 CabinetAgentVault/01-inbox/Agents.md
+ create mode 100644 CabinetAgentVault/01-inbox/Letta Discord.md
+ delete mode 100644 CabinetAgentVault/01-inbox/March 15.md
+ create mode 100644 CabinetAgentVault/01-inbox/The Ultimate Guide for Founders How to start a Lean AI Native Startup in 2025.md
+ create mode 100644 CabinetAgentVault/01-inbox/Today March 24, 2026.md
+ delete mode 100644 CabinetAgentVault/01-inbox/Untitled.md
+ delete mode 100644 CabinetAgentVault/01-inbox/YOYOYOYO.md
+ delete mode 100644 CabinetAgentVault/01-inbox/lolololol.md
+ delete mode 100644 CabinetAgentVault/01-inbox/nononono.md
+ mode change 100644 => 100755 CabinetAgentVault/01-inbox/vault-salvage/reference-docs/letta-knowledge-pipeline.sh
+ create mode 100644 CabinetAgentVault/10-projects/Co-Work/ceo-launch-briefing-v1.html
+ create mode 100644 CabinetAgentVault/10-projects/Co-Work/ceo-launch-briefing-v1.md
+ mode change 100644 => 100755 CabinetAgentVault/30-resources/letta/letta-knowledge-pipeline.sh
+ create mode 100644 "CabinetAgentVault/30-resources/research/My Account - Henry\342\200\231s Best Hits.md"
+ create mode 100644 CabinetAgentVault/30-resources/research/The Ultimate Guide for Founders How to start a Lean, AI-Native Startup in 2025.md
+ create mode 100644 CabinetAgentVault/40-archive/ceo-launch-briefing-original.html
+ create mode 100644 CabinetAgentVault/Mac studio plan Co Work 3-23-26 files copy/Letta-Bot-Features-Reference.html
+ create mode 100644 CabinetAgentVault/Mac studio plan Co Work 3-23-26 files copy/The_Multi-Agent_Operating_System_for_Lucavo.md
+ create mode 100644 CabinetAgentVault/Mac studio plan Co Work 3-23-26 files copy/ai-native-company-os-production-plan.docx
+ create mode 100644 CabinetAgentVault/Mac studio plan Co Work 3-23-26 files copy/lucavo-ai-native-startup-infrastructure-v2.docx
+ create mode 100644 CabinetAgentVault/Mac studio plan Co Work 3-23-26 files copy/lucavo-operational-stack-addendum.docx
+ create mode 100644 CabinetAgentVault/Mac studio plan Co Work 3-23-26 files copy/mac-studio-migration-context-v1-2026-03-14.md
+ create mode 100644 CabinetAgentVault/Mac studio plan Co Work 3-23-26 files copy/mac-studio-workspace-options.docx
+ create mode 100644 CabinetAgentVault/Mac studio plan Co Work 3-23-26 files copy/quantumblack-vs-nico-analysis.md
+ create mode 100644 CabinetAgentVault/Mac studio plan Co Work 3-23-26 files copy/~$-native-company-os-production-plan.docx
+ create mode 100644 CabinetAgentVault/conflict-files-obsidian-git.md
+ create mode 100644 CabinetAgentVault/new-vault-starter/01-summary-of-everything-done.md
+ create mode 100644 CabinetAgentVault/new-vault-starter/02-old-vault-unfinished-tasks.md
+ create mode 100644 CabinetAgentVault/new-vault-starter/03-mac-studio-setup-plan.md
+ create mode 100644 CabinetAgentVault/new-vault-starter/04-setup-reference-docs.md
