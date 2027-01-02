@@ -50,7 +50,7 @@
             }
           },
           {
-            "id": "b8806d113d9ff554",
+            "id": "c9983bdc26fb8918",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -239,7 +239,7 @@
       "templater-obsidian:Templater": false
     }
   },
-  "active": "b8806d113d9ff554",
+  "active": "c9983bdc26fb8918",
   "lastOpenFiles": [
     "00-dashboard/daily/2027-01-01.md",
     "conflict-files-obsidian-git.md",
